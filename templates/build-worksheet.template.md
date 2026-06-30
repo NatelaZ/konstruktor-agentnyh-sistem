@@ -94,12 +94,12 @@ failed_dir: failed/
 
 ### Ф0 — Бриф и discovery
 - [ ] Написан бриф (цели, роли, результат)
-- [ ] Проведён brainstorm/discovery (скилл `superpowers:brainstorming`)
+- [ ] Проведён brainstorm/discovery (скилл `superpowers:brainstorming`, если установлен; иначе — ручной discovery по `TZ-discovery.template.md`)
 - [ ] MVP выделен из полного списка функций
 - [ ] Бэклог зафиксирован
 
 ### Ф1 — Спецификация
-- [ ] Написана спека (скилл `superpowers:writing-plans`)
+- [ ] Написана спека (скилл `superpowers:writing-plans`, если установлен; иначе — спека/план вручную)
 - [ ] Спека прочитана вручную на предмет противоречий
 - [ ] Выбор инструментов проверен (не написал ли Claude что-то несуществующее?)
 
