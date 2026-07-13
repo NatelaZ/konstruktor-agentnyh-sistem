@@ -1,6 +1,6 @@
 ---
 name: konstruktor-agentnyh-sistem
-description: Конструктор агентных систем. Использовать, когда нужно спроектировать и собрать новую агентную/мультиагентную систему, отдельного агента, скилл или pipeline из агентов под задачу — «построй агентную систему», «нужен агент под X», «собери pipeline/конвейер из агентов», «сделай скилл», «конструктор агентов», «система из 3-5 агентов». Ведёт по фазам Замысел/ТЗ → Архитектура → Проектирование агента → Контекст/память → Оркестрация → Интеграции → Тест и создаёт реальные файлы. Строит ПЕРЕНОСИМЫЕ системы (Claude Code + Codex + др. через AGENTS.md).
+description: Конструктор агентных систем. Использовать, когда нужно спроектировать и собрать новую агентную/мультиагентную систему, отдельного агента, скилл или pipeline из агентов под задачу — «построй агентную систему», «нужен агент под X», «собери pipeline/конвейер из агентов», «сделай скилл», «конструктор агентов», «система из 3-5 агентов». Ведёт по фазам Замысел/ТЗ → Архитектура → Проектирование агента → Контекст/память → Оркестрация → Интеграции → Тест и создаёт реальные файлы. Строит ПЕРЕНОСИМЫЕ системы (Claude Code + Codex + Kimi Code + др. через AGENTS.md).
 ---
 
 # Конструктор агентных систем
@@ -97,9 +97,12 @@ ls ~/.claude/plugins/cache/*/superpowers 2>/dev/null || claude plugin list 2>/de
    вызывают. Разворачиваю
    [templates/multiagent-system.scaffold.md](templates/multiagent-system.scaffold.md).
    **Переносимость (P11):** на этой фазе генерирую канонический `AGENTS.md` из
-   [templates/AGENTS.md.template](templates/AGENTS.md.template) и тонкие адаптеры
-   (`.claude/` + при необходимости `.codex/`/`GEMINI.md`) — система должна работать и в
-   Codex, и в других средах. Детали: [references/04-perenosimost.md](references/04-perenosimost.md).
+   [templates/AGENTS.md.template](templates/AGENTS.md.template) и тонкие адаптеры:
+   `.claude/agents/` (Claude Code), `.kimi/<роль>.yaml` с `system_prompt_path` →
+   `agents/<роль>.md` (Kimi Code), при необходимости `.codex/` / `GEMINI.md`. Тела агентов —
+   один источник в `agents/`, адаптеры на него ссылаются, а не копируют. Система должна
+   работать в Claude Code, Codex, Kimi Code и др.
+   Детали: [references/04-perenosimost.md](references/04-perenosimost.md).
 5. **Интеграции.** MCP/CLI/API/webhook; fallback MCP↔CLI; Skills как переиспользуемые
    расширения. Шаблон скилла: [templates/skill.template.md](templates/skill.template.md).
 6. **Тест/отладка/итерация.** Проверяю выбор инструментов; прогоняю сценарий; режим

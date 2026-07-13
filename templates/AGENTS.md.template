@@ -50,6 +50,9 @@ Constraints/Output). Они переносимы между инструмент
   `.claude/settings.json`.
 - **Codex CLI:** читает `AGENTS.md` нативно; профили/настройки — в `~/.codex/config.toml`
   (или `.codex/` проекта). Роли агентов запускаются как отдельные сессии/промпты по их телам.
+- **Kimi Code CLI:** читает `AGENTS.md` нативно (корень + `.kimi/AGENTS.md` мержатся).
+  Агент оформляется YAML-обёрткой `.kimi/<роль>.yaml`, где `system_prompt_path` указывает на
+  нейтральное тело `agents/<роль>.md` (без правок). Запуск: `kimi --agent-file .kimi/<роль>.yaml`.
 - **Gemini CLI:** `GEMINI.md` — короткий файл, ссылающийся на `AGENTS.md`.
 - **Прочие (Cursor/OpenCode):** читают `AGENTS.md` напрямую.
 

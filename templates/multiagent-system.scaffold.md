@@ -254,13 +254,28 @@ CLAUDE.md создаётся **после** сборки системы (не в
 
 ```
 <система>/
-├── AGENTS.md          # КАНОН: правила, роли, контракты, «где факты» (Codex/Cursor/Gemini читают нативно)
+├── AGENTS.md          # КАНОН: правила, роли, контракты, «где факты»
+│                      #   (Codex, Kimi Code, Cursor, Gemini читают нативно)
 ├── CLAUDE.md          # тонкий: «@AGENTS.md» + специфика Claude Code (не дублирует AGENTS.md)
 ├── GEMINI.md          # (опц.) тонкий: ссылка на AGENTS.md
 ├── agents/            # ИСТОЧНИК тел агентов (нейтральный markdown, 7 блоков)
 ├── .claude/agents/    # адаптер: симлинк/производное от ../agents
+├── .kimi/             # адаптер Kimi Code
+│   ├── AGENTS.md      #   (опц.) kimi-специфика, мержится с корневым
+│   └── <роль>.yaml    #   YAML-обёртка: system_prompt_path → ../agents/<роль>.md
 └── .codex/            # (опц.) профили/настройки Codex проекта
 ```
+
+Пример `.kimi/<роль>.yaml` (тело агента переиспользуется как есть, не копируется):
+```yaml
+version: 1
+agent:
+  name: <роль>
+  system_prompt_path: ../agents/<роль>.md
+  tools:
+    - "kimi_cli.tools.shell:Shell"
+```
+Запуск: `kimi --agent-file .kimi/<роль>.yaml`
 
 Правила:
 - Тела агентов — один источник в `agents/`; `.claude/agents/` ссылается на него (симлинк),
